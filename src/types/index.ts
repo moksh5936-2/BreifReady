@@ -12,6 +12,8 @@ export type ImpactLevel = "LOW" | "MEDIUM" | "HIGH" | "UNKNOWN";
 
 export type RequirementDisposition = "INCLUDED" | "EXCLUDED" | "DEFERRED" | "UNDECIDED";
 
+export type Responsibility = "client" | "developer" | "shared" | "external" | "constraint" | "open-decision";
+
 export interface Requirement {
   id: RequirementId;
   title: string;
@@ -25,6 +27,15 @@ export interface Requirement {
   approved: boolean;
   origin: "manual" | "ai" | "client";
   semanticDecisionKey?: string | null;
+  requirementType?: RequirementType;
+  responsibility?: Responsibility;
+  manuallyEdited?: boolean;
+}
+
+export interface BriefSectionOverride {
+  text: string;
+  sourceHash: string;
+  editedAt: string;
 }
 
 export interface Evidence {
@@ -55,6 +66,14 @@ export interface Question {
   relatedRequirementId: RequirementId | null;
   answered: boolean;
   answer: string | null;
+  decisionId?: string | null;
+  semanticDecisionKey?: string | null;
+  answerType?: "text" | "yes-no" | "single-choice" | "date" | "numeric";
+  options?: string[];
+  reason?: string | null;
+  resolutionStatus?: "open" | "resolved" | "skipped" | "reopened";
+  previousAnswer?: string | null;
+  answeredAt?: string | null;
 }
 
 export interface Impact {
@@ -64,12 +83,25 @@ export interface Impact {
   description: string;
 }
 
+export type ScopeChangeStatus = "pending" | "accepted" | "rejected";
+export type ScopeChangeKind = "ADDED" | "REMOVED" | "MODIFIED" | "DEFERRED" | "EXCLUDED" | "INCLUDED";
+
 export interface ScopeChange {
   id: string;
   description: string;
   trigger: string;
   impact: ImpactLevel;
   approved: boolean;
+  status?: ScopeChangeStatus;
+  kind?: ScopeChangeKind;
+  requirementId?: RequirementId | null;
+  affectedRequirementIds?: RequirementId[];
+  requirementTitle?: string | null;
+  previousDisposition?: RequirementDisposition | null;
+  proposedDisposition?: RequirementDisposition | null;
+  evidence?: string | null;
+  clientMessage?: string | null;
+  createdAt?: string | null;
 }
 
 export interface ReadinessAssessment {
@@ -77,6 +109,10 @@ export interface ReadinessAssessment {
   score: number; // 0-100
   blockers: string[];
   factors: string[];
+  resolved?: number;
+  total?: number;
+  unresolvedQuestions?: number;
+  nextAction?: string;
 }
 
 export interface ProjectVersion {
@@ -108,6 +144,10 @@ export interface Project {
   readiness: ReadinessAssessment;
   brief: string;
   currentVersionId: VersionId | null;
+  baseline?: Requirement[] | null;
+  baselineApprovedAt?: string | null;
+  briefOverrides?: Record<string, BriefSectionOverride> | null;
+  dismissedRequirementIds?: string[] | null;
 }
 
 export interface NewProjectInput {
@@ -136,6 +176,10 @@ export const EMPTY_PROJECT: Project = {
   readiness: { state: "BLOCKED", score: 0, blockers: [], factors: [] },
   brief: "",
   currentVersionId: null,
+  baseline: null,
+  baselineApprovedAt: null,
+  briefOverrides: null,
+  dismissedRequirementIds: null,
 };
 
 /* ---------- Analysis engine types ---------- */
@@ -197,6 +241,7 @@ export interface RequirementCandidate {
   isConditional: boolean;
   decisionId: DecisionId | null;
   semanticDecisionKey: string | null;
+  responsibility?: Responsibility;
 }
 
 export interface Rule {

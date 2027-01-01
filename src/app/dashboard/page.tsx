@@ -29,13 +29,16 @@ const FILTERS = [
 ];
 
 export default function DashboardPage() {
-  const [collapsed, setCollapsed] = useState(false);
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [desktopCollapsed, setDesktopCollapsed] = useState(false);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
 const [projects, setProjects] = useState<ProjectListItem[]>([]);
+  const user = useProjectStore((s) => s.user);
+  const isGuest = useProjectStore((s) => s.isGuest);
   const [loading, setLoading] = useState(false);
 
-  const { user, isGuest } = useProjectStore((s) => ({ user: s.user, isGuest: s.isGuest }));
+  
 
 useEffect(() => {
 let cancelled = false;
@@ -61,7 +64,11 @@ return () => { cancelled = true; };
 
   return (
     <div className="min-h-screen bg-background text-body relative">
-      <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} />
+      <Sidebar
+  mobileDrawerOpen={mobileDrawerOpen}
+  setMobileDrawerOpen={setMobileDrawerOpen}
+  desktopCollapsed={desktopCollapsed}
+  setDesktopCollapsed={setDesktopCollapsed} />
 
       <main className={`md:ml-64 transition-all duration-300 min-h-screen px-6 py-8`}>
         <div className="max-w-5xl mx-auto">
