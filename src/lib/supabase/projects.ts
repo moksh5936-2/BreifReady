@@ -17,6 +17,10 @@ const RequirementSchema = z.object({
   essential: z.boolean(),
   approved: z.boolean(),
   origin: z.enum(["manual", "ai", "client"]),
+  semanticDecisionKey: z.string().nullable().optional(),
+  requirementType: z.string().nullable().optional(),
+  responsibility: z.string().nullable().optional(),
+  manuallyEdited: z.boolean().optional(),
 });
 
 const EvidenceSchema = z.object({
@@ -53,6 +57,14 @@ const QuestionSchema = z.object({
   relatedRequirementId: z.string().nullable(),
   answered: z.boolean(),
   answer: z.string().nullable(),
+  decisionId: z.string().nullable().optional(),
+  semanticDecisionKey: z.string().nullable().optional(),
+  answerType: z.string().nullable().optional(),
+  options: z.array(z.string()).optional(),
+  reason: z.string().nullable().optional(),
+  resolutionStatus: z.string().nullable().optional(),
+  previousAnswer: z.string().nullable().optional(),
+  answeredAt: z.string().nullable().optional(),
 });
 
 const ImpactSchema = z.object({
@@ -68,6 +80,16 @@ const ScopeChangeSchema = z.object({
   trigger: z.string(),
   impact: z.enum(["LOW", "MEDIUM", "HIGH", "UNKNOWN"]),
   approved: z.boolean(),
+  status: z.string().nullable().optional(),
+  kind: z.string().nullable().optional(),
+  requirementId: z.string().nullable().optional(),
+  affectedRequirementIds: z.array(z.string()).optional(),
+  requirementTitle: z.string().nullable().optional(),
+  previousDisposition: z.string().nullable().optional(),
+  proposedDisposition: z.string().nullable().optional(),
+  evidence: z.string().nullable().optional(),
+  clientMessage: z.string().nullable().optional(),
+  createdAt: z.string().nullable().optional(),
 });
 
 const ReadinessSchema = z.object({
@@ -75,6 +97,10 @@ const ReadinessSchema = z.object({
   score: z.number(),
   blockers: z.array(z.string()),
   factors: z.array(z.string()),
+  resolved: z.number().optional(),
+  total: z.number().optional(),
+  unresolvedQuestions: z.number().optional(),
+  nextAction: z.string().optional(),
 });
 
 export const ProjectDataSchema = z.object({
@@ -95,6 +121,16 @@ export const ProjectDataSchema = z.object({
   readiness: ReadinessSchema,
   brief: z.string(),
   currentVersionId: z.string().nullable(),
+  baseline: z.array(RequirementSchema).nullable().optional(),
+  baselineApprovedAt: z.string().nullable().optional(),
+  briefOverrides: z
+    .record(
+      z.string(),
+      z.object({ text: z.string(), sourceHash: z.string(), editedAt: z.string() }),
+    )
+    .nullable()
+    .optional(),
+  dismissedRequirementIds: z.array(z.string()).nullable().optional(),
 });
 
 export type ProjectData = z.infer<typeof ProjectDataSchema>;

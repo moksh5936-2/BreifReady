@@ -103,7 +103,7 @@ export default function ResetPasswordPage() {
         <p className="text-sm text-muted-foreground mb-6">
           {isRecoveryFlow
             ? "Enter your new password below."
-            : "Enter your email and we&rsquo;ll send a reset link."}
+            : "Enter your email and we'll send a reset link."}
         </p>
         {error && (
           <div className="mb-4 p-3 rounded-md border border-destructive/20 bg-destructive/5 text-sm text-destructive">
