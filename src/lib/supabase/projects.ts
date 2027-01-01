@@ -261,6 +261,13 @@ export async function listVersions(projectId: string, userId: string) {
 
 export async function getVersion(projectId: string, versionNumber: number, userId: string) {
   const supabase = await getSupabase();
+  const { data: project } = await supabase
+    .from("projects")
+    .select("id")
+    .eq("id", projectId)
+    .eq("user_id", userId)
+    .single();
+  if (!project) throw new Error("Project not found or not accessible");
   const { data, error } = await supabase
     .from("project_versions")
     .select("*")
@@ -278,6 +285,13 @@ export async function compareVersions(
   userId: string
 ) {
   const supabase = await getSupabase();
+  const { data: project } = await supabase
+    .from("projects")
+    .select("id")
+    .eq("id", projectId)
+    .eq("user_id", userId)
+    .single();
+  if (!project) throw new Error("Project not found or not accessible");
   const { data: vA, error: eA } = await supabase
     .from("project_versions")
     .select("snapshot")

@@ -32,7 +32,13 @@ export interface AuthResult {
 export async function signUp(email: string, password: string): Promise<AuthResult> {
   const client = getSupabaseClient();
   if (!client) return { error: "Supabase is not configured" };
-  const { error } = await client.auth.signUp({ email, password });
+  const { error } = await client.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: `${window.location.origin}/auth/callback`,
+    },
+  });
   return { error: error?.message ?? null };
 }
 
