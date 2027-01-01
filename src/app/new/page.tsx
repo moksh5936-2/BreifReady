@@ -183,7 +183,6 @@ export default function NewProjectPage() {
   const router = useRouter();
   const runAnalysis = useProjectStore((s) => s.runAnalysis);
   const applyAnalysis = useProjectStore((s) => s.applyAnalysis);
-  const analysisResult = useProjectStore((s) => s.analysisResult);
   const analysisLoading = useProjectStore((s) => s.analysisLoading);
   const [step, setStep] = useState<"details" | "mode">("details");
   const [name, setName] = useState("");

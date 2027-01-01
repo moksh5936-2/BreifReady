@@ -25,7 +25,7 @@ revision: number;
 const FILTERS = [
   { label: "All", value: "all" },
   { label: "Active", value: "active" },
-  { label: "Needs clarification", value: "needs-clarification" },
+  { label: "Archived", value: "archived" },
 ];
 
 export default function DashboardPage() {
@@ -53,7 +53,7 @@ return () => { cancelled = true; };
 
   const visible = projects.filter((p) => {
     const match = query ? p.name.toLowerCase().includes(query.toLowerCase()) : true;
-    const archived = filter === "all" ? true : filter === "active" ? !p.archived : false;
+    const archived = filter === "all" ? true : filter === "active" ? !p.archived : p.archived;
     return match && archived;
   });
 

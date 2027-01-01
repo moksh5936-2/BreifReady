@@ -75,8 +75,12 @@ button {
 }
 
 /* ------------------------------------------------------------------ */
-/* Print styles (Save as PDF via browser print)                       */
+/* Print styles (Save as PDF via browser print) */
 /* ------------------------------------------------------------------ */
+
+.print-page {
+  display: none;
+}
 
 @media print {
   .no-print,

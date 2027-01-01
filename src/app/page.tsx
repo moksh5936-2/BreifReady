@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useState } from "react";
-import { ArrowRight, Sparkles, CheckCircle, Link2 } from "lucide-react";
+import { ArrowRight, CheckCircle, Link2 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";

@@ -9,14 +9,12 @@ import {
   AnalysisInput,
   RuleConfig,
 } from "@/types";
-import { analyzeProject, normalizeCategory, defaultRuleConfig, runHybridAnalysis } from "@/lib/analysis";
-import { signOut, getCurrentUser } from "@/lib/supabase/client";
+import { normalizeCategory, defaultRuleConfig, runHybridAnalysis } from "@/lib/analysis";
+import { signOut } from "@/lib/supabase/client";
 import {
   getProject,
   createProject,
   saveVersion,
-  listVersions,
-  getVersion,
   type ProjectData,
 } from "@/lib/supabase/projects";
 import { ProjectDataSchema } from "@/lib/supabase/projects";
@@ -229,8 +227,8 @@ guestSessionConsent: false,
       category,
       ruleConfig: state.ruleConfig,
     };
-    const { result } = await runHybridAnalysis(input, mode, aiCandidates);
-    set({ analysisLoading: false, analysisResult: result, analysisMode: mode });
+    const { result, mode: actualMode } = await runHybridAnalysis(input, mode, aiCandidates);
+    set({ analysisLoading: false, analysisResult: result, analysisMode: actualMode });
     return result;
   },
   applyAnalysis: (result: AnalysisResult) =>
@@ -275,26 +273,34 @@ guestSessionConsent: false,
         level: i.level,
         description: i.explanation,
       }));
-      const scopeChanges = result.scopeChanges.map((s) => ({
-        id: s.id,
-        description: s.proposedValue ?? "",
-        trigger: s.type,
-        impact: s.potentialImpact,
-        approved: s.approved,
-      }));
-      return {
-        analysisResult: result,
-        project: {
-          ...state.project,
-          requirements,
-          dependencies,
-          conflicts,
-          questions,
-          impacts,
-          scopeChanges,
-          readiness: result.readiness,
-        },
-      };
+const scopeChanges = result.scopeChanges.map((s) => ({
+id: s.id,
+description: s.proposedValue ?? "",
+trigger: s.type,
+impact: s.potentialImpact,
+approved: s.approved,
+}));
+const evidence = result.evidence.map((span, index) => ({
+id: `ev_${index}`,
+text: span.text,
+source: span.source,
+requirementId:
+  requirements.find((r) => r.originalQuote === span.text)?.id ?? null,
+}));
+return {
+analysisResult: result,
+project: {
+...state.project,
+requirements,
+evidence,
+dependencies,
+conflicts,
+questions,
+impacts,
+scopeChanges,
+readiness: result.readiness,
+},
+};
     }),
   acceptScopeChange: (id: string) =>
     set((state) => ({

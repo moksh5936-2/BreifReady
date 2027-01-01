@@ -37,7 +37,6 @@ export default function BriefEditorPage() {
   const [sectionValue, setSectionValue] = useState("");
 
   const approved = project.requirements.filter((r) => r.approved && r.classification === "CONFIRMED");
-  const unclear = project.requirements.filter((r) => r.classification === "UNCLEAR");
 
   function sectionContent(key: string): string {
     switch (key) {
@@ -53,14 +52,20 @@ export default function BriefEditorPage() {
         return approved.length
           ? approved.map((r) => `• ${r.title}`).join("\n")
           : TO_BE_CONFIRMED;
-      case "requirements":
-        return approved.filter((r) => r.category.toLowerCase().includes("function") || true).length
-          ? approved.map((r) => `• ${r.title}`).join("\n")
-          : TO_BE_CONFIRMED;
-      case "nonfunctional":
-        return unclear.length
-          ? unclear.map((r) => `• ${r.title}`).join("\n")
-          : TO_BE_CONFIRMED;
+case "requirements": {
+  const features = approved.filter((r) => r.category === "FEATURE");
+  return features.length
+    ? features.map((r) => `• ${r.title}`).join("\n")
+    : TO_BE_CONFIRMED;
+}
+case "nonfunctional": {
+  const nonfunctional = project.requirements.filter(
+    (r) => r.category === "NON_FUNCTIONAL" || r.category === "CONSTRAINT",
+  );
+  return nonfunctional.length
+    ? nonfunctional.map((r) => `• ${r.title}`).join("\n")
+    : TO_BE_CONFIRMED;
+}
       case "client":
         return [
           "• Provide content (text, images) as needed.",
@@ -74,10 +79,12 @@ export default function BriefEditorPage() {
           ? excluded.map((r) => `• ${r.title}`).join("\n")
           : "None explicitly stated.";
       }
-      case "constraints":
-        return project.clientRequest
-          ? `• ${project.clientRequest}`
-          : TO_BE_CONFIRMED;
+case "constraints": {
+  const deadlines = project.requirements.filter((r) => r.semanticDecisionKey === "delivery.deadline");
+  return deadlines.length
+    ? deadlines.map((r) => `• ${r.title}${r.description ? ` — ${r.description}` : ""}`).join("\n")
+    : TO_BE_CONFIRMED;
+}
       case "decisions":
         return project.questions.filter((q) => !q.answered).length
           ? project.questions.filter((q) => !q.answered).map((q) => `• ${q.text}`).join("\n")
@@ -128,7 +135,7 @@ export default function BriefEditorPage() {
         <h1 className="text-3xl font-bold text-dark mb-2">Project brief</h1>
         <p className="text-body mb-8">Generated from approved project state. Tentative, missing and excluded items do not appear in confirmed deliverables.</p>
 
-        <div className="print-page no-print">
+        <div className="print-page">
           <h1 className="print-title">{project.name || "Untitled project"}</h1>
           <p className="print-subtitle">{project.clientRequest || "To be confirmed"}</p>
           <hr className="print-divider" />
