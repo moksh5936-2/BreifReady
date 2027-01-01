@@ -51,9 +51,10 @@ export function detectConflicts(
 
   const negNear = (keyword: string) => hasNegationNear(input, keyword);
 
-  // Payment contradiction: payment mentioned alongside a negated payment mention.
+  // Payment contradiction: a positive payment commitment alongside a negated payment statement.
+  // A plain exclusion ("no payments") is not a contradiction.
   const payReqs = requirements.filter((r) => /payment|deposit/.test(r.title.toLowerCase()) && r.semanticDecisionKey === "payment.method");
-  if (payReqs.length >= 1 && /payment|deposit/i.test(input) && negNear("payment")) {
+  if (payReqs.length >= 1 && /payment|deposit/i.test(input) && negNear("payment") && hasPositivePaymentCommitment(input)) {
     const a = payReqs[0];
     const b = payReqs.length > 1 ? payReqs[1] : a;
     conflicts.push(makeConflict(a.id, b.id, rules, "req.payment", "dec.payment",
@@ -71,6 +72,21 @@ export function detectConflicts(
         "Guest-only access conflicts with mandatory accounts for the same flow.",
         "high", resolutionStatus("dec.authentication"),
         evidenceOf(/\bguest.?only\b|\bguest.?access\b/gi), evidenceOf(/\baccount\b/gi)));
+    }
+  }
+
+  // Negated accounts/registration versus mandatory login/account.
+  if (
+    /\b(don['\u2019]t|do not|no|not|without)\b.{0,40}\b(register|registration|create an account|accounts?|sign.?up)\b/i.test(input) &&
+    /\b(must|required|need to|have to)\b.{0,30}\b(log.?in|sign.?in|create an account|register|have an account)\b/i.test(input)
+  ) {
+    const acctReq = requirements.find((r) => /account|register|login|sign.?in/i.test(r.title));
+    if (acctReq) {
+      conflicts.push(makeConflict(acctReq.id, acctReq.id, rules, "req.authentication", "dec.authentication",
+        "A requirement for accounts/login conflicts with an explicit statement that accounts are not wanted.",
+        "high", resolutionStatus("dec.authentication"),
+        evidenceOf(/\b(no|not|don['\u2019]t|do not)\b.{0,30}\b(register|account|accounts|sign.?up)\b/gi),
+        evidenceOf(/\b(must|required|need to|have to)\b.{0,20}\b(log.?in|sign.?in|create an account|register)\b/gi)));
     }
   }
 
@@ -112,6 +128,23 @@ export function detectConflicts(
   }
 
   return dedupeByKey(conflicts, (c) => `${c.ruleId}|${c.requirementIdA}|${c.requirementIdB}`);
+}
+
+function hasPositivePaymentCommitment(input: string): boolean {
+  // A positive payment commitment must not be negated in the surrounding window.
+  const re =
+    /\b(need|needs|want|wants|require|requires|required|must|should|will|accept|accepts)\b[^.]{0,40}\b(payment|payments|pay|paying|deposit|deposits|card|cards)\b/gi;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(input)) !== null) {
+    const windowStart = Math.max(0, m.index - 25);
+    let window = input.slice(windowStart, m.index + m[0].length).toLowerCase();
+    // Restrict the negation check to the current clause (after the last separator).
+    const lastSep = Math.max(window.lastIndexOf(","), window.lastIndexOf(";"), window.lastIndexOf(". "));
+    if (lastSep >= 0) window = window.slice(lastSep + 1);
+    if (/\b(no|not|don['\u2019]t|do not|without|never|cannot|can['\u2019]t)\b/.test(window)) continue;
+    return true;
+  }
+  return false;
 }
 
 function hasNegationNear(input: string, keyword: string, window = 80): boolean {
@@ -274,7 +307,11 @@ function computeReadinessBreakdown(
   const inactiveOrExcluded: string[] = [];
 
   const essentialUnresolved = requirements.filter(
-    (r) => r.essential && r.disposition !== "EXCLUDED" && r.classification !== "CONFIRMED",
+    (r) =>
+      r.essential &&
+      r.disposition !== "EXCLUDED" &&
+      r.disposition !== "DEFERRED" &&
+      r.classification !== "CONFIRMED",
   );
   const unresolvedConflicts = conflicts.filter((c) => c.resolutionStatus === "open" && c.severity === "high");
 
@@ -287,15 +324,16 @@ function computeReadinessBreakdown(
   if (requirements.length === 0) {
     inactiveOrExcluded.push("No requirements identified yet.");
   }
-  if (essentialUnresolved.length > 0) {
-    criticalBlockers.push(`${essentialUnresolved.length} essential decision(s) remain unresolved.`);
-  }
-  if (unresolvedConflicts.length > 0) {
-    criticalBlockers.push(`${unresolvedConflicts.length} critical conflict(s) unresolved.`);
-  }
-  if (activeBlockingEdges.length > 0) {
-    criticalBlockers.push(`${activeBlockingEdges.length} mandatory dependency(ies) unsatisfied.`);
-  }
+if (essentialUnresolved.length > 0) {
+  const titles = essentialUnresolved.map((r) => r.title);
+  criticalBlockers.push(`Unresolved essential decision(s): ${titles.join(", ")}.`);
+}
+if (unresolvedConflicts.length > 0) {
+  criticalBlockers.push(`${unresolvedConflicts.length} critical conflict(s) unresolved.`);
+}
+if (activeBlockingEdges.length > 0) {
+  criticalBlockers.push(`${activeBlockingEdges.length} mandatory dependency(ies) unsatisfied.`);
+}
   if (hasActiveBlockingCycle(activeBlockingEdges)) {
     criticalBlockers.push("Circular prerequisite dependency detected; resolution required.");
   }

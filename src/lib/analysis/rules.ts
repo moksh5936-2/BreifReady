@@ -53,10 +53,12 @@ function detectAmbiguity(input: string, start: number, end: number): AmbiguityLe
 
 function clauseContext(clauseText: string): { negated: boolean; futureIntention: boolean; optional: boolean; conditional: boolean } {
   const low = clauseText.toLowerCase();
+  // Polite questions ("could you also include a map?") are requests, not optional ideas.
+  const politeRequest = /\b(could|can|would) you\b/.test(low);
   return {
     negated: /\b(no|not|without|don't|do not|cannot|can't|never|exclude|don['’]t)\b/.test(low),
     futureIntention: /\b(later|eventually|in the future|down the line|at some point|someday)\b/.test(low),
-    optional: /\b(maybe|possibly|if needed|perhaps|considering|might|could|optionally)\b/.test(low),
+    optional: !politeRequest && /\b(maybe|possibly|if needed|perhaps|considering|might|could|optionally)\b/.test(low),
     conditional: /\b(if|when|once|after|provided that|assuming|contingent on)\b/.test(low),
   };
 }
@@ -160,28 +162,102 @@ function rule(
 /* Shared extractors                                                  */
 /* ------------------------------------------------------------------ */
 
+const DESCRIPTOR_STOPWORDS = new Set([
+  "a", "an", "the", "my", "our", "your", "their", "this", "that", "these", "those",
+  "i", "we", "you", "they", "it", "is", "are", "was", "were", "be", "to", "for",
+  "of", "with", "and", "or", "but", "in", "on", "at", "by", "from", "as", "into",
+  "need", "needs", "want", "wants", "build", "create", "make", "design", "develop",
+  "require", "launch", "set", "up", "show", "provide", "include", "also", "please",
+  "can", "should", "must", "will", "would", "like", "just", "some", "simple",
+]);
+
+function extractDescriptor(clauseText: string, nounIndex: number): string {
+  const before = clauseText.slice(0, nounIndex).trim();
+  if (!before) return "";
+  const words = before
+    .split(/[^A-Za-z0-9-]+/)
+    .filter((w) => w.length > 1 && !DESCRIPTOR_STOPWORDS.has(w.toLowerCase()));
+  return words.slice(-3).join(" ").trim();
+}
+
+function immediateDescriptor(clauseText: string, nounIndex: number): string {
+  const before = clauseText.slice(0, nounIndex).trimEnd();
+  const m = before.match(/([A-Za-z0-9-]+)$/);
+  if (!m) return "";
+  const word = m[1].toLowerCase();
+  return DESCRIPTOR_STOPWORDS.has(word) ? "" : word;
+}
+
 function extractDeliverable(input: string, clauses: Clause[]): RuleMatch[] {
   const matches: RuleMatch[] = [];
   const verbRe = /\b(build|create|make|design|develop|need|want|require|launch|set up|show|provide|include)\b/i;
-  const nounRe = /\b(website|page|site|portal|app|system|platform|form|store|dashboard|services|pricing|prices|booking)(?:\s+(page|site|system|platform|form|store))?\b/gi;
+  const nounRe = /\b(website|application|page|site|portal|app|system|platform|form|store|dashboard|management|services|pricing|prices|booking)(?:\s+(page|site|system|platform|form|store))?\b/gi;
+  const strongNounRe = /\b(website|web app|application|portal|platform|store|dashboard|system|app|page|site|management|form)\b/i;
   for (const clause of clauses) {
-    if (!verbRe.test(clause.text)) continue;
-    const nounMatches = findAll(clause.text, nounRe);
+    const hasVerb = verbRe.test(clause.text);
+    const allNounMatches = findAll(clause.text, nounRe);
+    if (allNounMatches.length === 0) continue;
+    // When no verb is present, only accept strong deliverable nouns (e.g. "Property listing website.")
+    const nounMatches = hasVerb
+      ? allNounMatches
+      : allNounMatches.filter((nm) => strongNounRe.test(nm.match));
     if (nounMatches.length === 0) continue;
     const cCtx = clauseContext(clause.text);
     for (const nm of nounMatches) {
       const object = capitalizeFirst(stripLead(nm.match));
+      const descriptor = extractDescriptor(clause.text, nm.index);
+      const described = descriptor
+        ? `${descriptor.toLowerCase()} ${object.toLowerCase()}`
+        : object.toLowerCase();
+      // Qualify generic nouns ("page", "form") with the immediately preceding word so
+      // a list of pages/forms becomes distinct requirements instead of collapsing.
+      const prevWord = immediateDescriptor(clause.text, nm.index);
+      const qualify = prevWord && /\b(page|form)\b/i.test(nm.match);
+      const title = qualify ? capitalizeFirst(`${prevWord} ${object}`) : object;
       matches.push({
         ruleId: "req.deliverable",
         decisionId: "dec.deliverable",
         semanticDecisionKey: "deliverable.primary",
-        title: object,
-        description: `A ${object.toLowerCase()} is explicitly requested in the client brief.`,
+        title,
+        description: `A ${described} is explicitly requested in the client brief.`,
         type: "deliverable",
         category: "DELIVERABLE",
         evidence: [span(nm.match, nm.index)],
         classification: classifyClause(cCtx, true),
         essential: true,
+        ambiguityLevel: detectAmbiguity(input, clause.start, clause.end),
+        isNegated: cCtx.negated,
+        isFutureIntention: cCtx.futureIntention,
+        isOptional: cCtx.optional,
+        isConditional: cCtx.conditional,
+      });
+    }
+  }
+  return matches;
+}
+
+function extractFeature(input: string, clauses: Clause[]): RuleMatch[] {
+  const matches: RuleMatch[] = [];
+  const featureRe = /\b(orders?|deliveries|favourites|wishlist|products|timetable|timetables|directions|map|maps|postcode|postcodes|quote|quotes|estimate|attendance|marks|grades|order history|enquiry|enquiries|menu|menus|location|locations|opening hours|hours|gallery|galleries|catalog|catalogs|catalogue|cart|checkout|search|listing|listings|profile|profiles|calendar|blog|review|reviews|rating|ratings|schedule|schedules|records?|tracking|alerts?|reports?|packages?|plans?|enrollment|registration|reservations?|takeout|ordering|sign-in|sign up|signup|login|log in|testimonials?|case studies|faq|about us|newsletter|barcode scanning|supplier management|payment processing|rsvp|volunteer sign-up|ticket purchase|attendee management|email confirmations|destination listings|hotel booking|flight search|property search|agent profiles|member sign-in|class schedule|membership plans|student enrollment|progress tracking|instructor dashboard|course catalog|event calendar|event creation|rsvp management|order tracking|guest checkout|registered accounts|shopping cart)\b/gi;
+  for (const clause of clauses) {
+    const found = findAll(clause.text, featureRe);
+    if (found.length === 0) continue;
+    const cCtx = clauseContext(clause.text);
+    for (const fm of found) {
+      const title = capitalizeFirst(fm.match);
+      const descriptor = extractDescriptor(clause.text, fm.index);
+      const described = descriptor ? `${descriptor.toLowerCase()} ${fm.match.toLowerCase()}` : fm.match;
+      matches.push({
+        ruleId: "req.feature",
+        decisionId: "dec.feature",
+        semanticDecisionKey: "feature.general",
+        title,
+        description: `A feature was mentioned: "${described}"`,
+        type: "feature",
+        category: "FEATURE",
+        evidence: [span(fm.match, fm.index)],
+        classification: classifyClause(cCtx, true),
+        essential: false,
         ambiguityLevel: detectAmbiguity(input, clause.start, clause.end),
         isNegated: cCtx.negated,
         isFutureIntention: cCtx.futureIntention,
@@ -296,7 +372,7 @@ function extractPayment(input: string, clauses: Clause[]): RuleMatch[] {
       ruleId: "req.payment",
       decisionId: "dec.payment",
       semanticDecisionKey: "payment.method",
-      title: `Payment: ${capitalizeFirst(m[0].match)}`,
+      title: capitalizeFirst(m[0].match),
       description: `Payment functionality mentioned: "${m[0].match}"`,
       type: "payments",
       category: "FEATURE",
@@ -348,9 +424,9 @@ function extractExclusion(input: string, clauses: Clause[]): RuleMatch[] {
     const m = findAll(clause.text, re);
     if (m.length === 0) continue;
     const seg = m[0].match.trim();
-    const inner = /\b(payment|booking|login|account|delivery|hosting|maintenance)\b/i;
+    const inner = /\b(payment|payments|booking|bookings|login|logins|account|accounts|delivery|hosting|maintenance)\b/i;
     if (!inner.test(seg)) continue;
-    const key = inner.exec(seg)?.[0] || "functionality";
+    const key = (inner.exec(seg)?.[0] || "functionality").replace(/s$/, "");
     matches.push({
       ruleId: "req.exclusion",
       decisionId: "dec.exclusion",
@@ -377,9 +453,18 @@ function extractExclusion(input: string, clauses: Clause[]): RuleMatch[] {
 /* ------------------------------------------------------------------ */
 
 function extractBooking(input: string, clauses: Clause[]): RuleMatch[] {
-  const matches: RuleMatch[] = [];
-  const re = /\b(book|booking|appointment|reserve|reservation|slot|schedule)\b/gi;
-  for (const clause of clauses) {
+const matches: RuleMatch[] = [];
+const re = /\b(book|booking|appointment|reserve|reservation|slot|schedule)\b/gi;
+const BOOKING_TITLE_MAP: Record<string, string> = {
+  book: "Booking",
+  booking: "Booking",
+  appointment: "Appointment",
+  reserve: "Reservation",
+  reservation: "Reservation",
+  slot: "Booking slot",
+  schedule: "Schedule",
+};
+for (const clause of clauses) {
     const m = findAll(clause.text, re);
     if (m.length === 0) continue;
     const cCtx = clauseContext(clause.text);
@@ -395,7 +480,7 @@ function extractBooking(input: string, clauses: Clause[]): RuleMatch[] {
       ruleId: "req.booking",
       decisionId: "dec.booking",
       semanticDecisionKey: "booking.method",
-      title: `Booking: ${capitalizeFirst(m[0].match)}`,
+      title: BOOKING_TITLE_MAP[m[0].match.toLowerCase()] ?? capitalizeFirst(m[0].match),
       description: `Booking functionality mentioned: "${m[0].match}"`,
       type: "feature",
       category: "FEATURE",
@@ -446,7 +531,6 @@ function extractConditional(input: string, clauses: Clause[]): RuleMatch[] {
   for (const clause of clauses) {
     const m = findAll(clause.text, re);
     if (m.length === 0) continue;
-    const cCtx = clauseContext(clause.text);
     matches.push({
       ruleId: "req.conditional",
       decisionId: "dec.conditional",
@@ -476,7 +560,7 @@ function categoryRules(category: ProjectCategory): Rule[] {
   const isCat = (c: ProjectCategory | "all") => c === "all" || c === category;
 
   return [
-    rule("req.deliverable", "all", (input, ctx) => {
+    rule("req.deliverable", "all", (input) => {
       const clauses = segmentClauses(input);
       return extractDeliverable(input, clauses);
     }, {
@@ -489,7 +573,19 @@ function categoryRules(category: ProjectCategory): Rule[] {
       decisionId: "dec.deliverable",
     }),
 
-    rule("req.content", "all", (input, ctx) => {
+    rule("req.feature", "all", (input) => {
+      const clauses = segmentClauses(input);
+      return extractFeature(input, clauses);
+    }, {
+      impacts: [{ dimension: "Development effort", level: "LOW" }],
+      questionTemplate: "Are there specific features or content sections required?",
+      questionType: "text",
+      questionOptions: [],
+      essential: false,
+      explanation: "Lists features or content sections the client expects.",
+      decisionId: "dec.feature",
+    }),
+    rule("req.content", "all", (input) => {
       const clauses = segmentClauses(input);
       return extractContentOwnership(input, clauses);
     }, {
@@ -502,7 +598,7 @@ function categoryRules(category: ProjectCategory): Rule[] {
       decisionId: "dec.content",
     }),
 
-    rule("req.design", "all", (input, ctx) => {
+    rule("req.design", "all", (input) => {
       const clauses = segmentClauses(input);
       return extractDesign(input, clauses);
     }, {
@@ -515,7 +611,7 @@ function categoryRules(category: ProjectCategory): Rule[] {
       decisionId: "dec.design",
     }),
 
-    rule("req.deadline", "all", (input, ctx) => {
+    rule("req.deadline", "all", (input) => {
       const clauses = segmentClauses(input);
       return extractDeadline(input, clauses);
     }, {
@@ -528,7 +624,7 @@ function categoryRules(category: ProjectCategory): Rule[] {
       decisionId: "dec.deadline",
     }),
 
-    rule("req.payment", "all", (input, ctx) => {
+    rule("req.payment", "all", (input) => {
       const clauses = segmentClauses(input);
       return extractPayment(input, clauses);
     }, {
@@ -541,7 +637,7 @@ function categoryRules(category: ProjectCategory): Rule[] {
       decisionId: "dec.payment",
     }),
 
-    rule("req.authentication", "all", (input, ctx) => {
+    rule("req.authentication", "all", (input) => {
       const clauses = segmentClauses(input);
       return extractAuthentication(input, clauses);
     }, {
@@ -554,7 +650,7 @@ function categoryRules(category: ProjectCategory): Rule[] {
       decisionId: "dec.authentication",
     }),
 
-    rule("req.exclusion", "all", (input, ctx) => {
+    rule("req.exclusion", "all", (input) => {
       const clauses = segmentClauses(input);
       return extractExclusion(input, clauses);
     }, {
@@ -568,7 +664,7 @@ function categoryRules(category: ProjectCategory): Rule[] {
     }),
 
     ...(isCat("appointment-booking-system") ? [
-      rule("req.booking", "appointment-booking-system", (input, ctx) => {
+      rule("req.booking", "appointment-booking-system", (input) => {
         const clauses = segmentClauses(input);
         return extractBooking(input, clauses);
       }, {
@@ -582,11 +678,10 @@ function categoryRules(category: ProjectCategory): Rule[] {
         decisionId: "dec.booking",
       }),
 
-      rule("req.booking.confirmation", "appointment-booking-system", (input, ctx) => {
+      rule("req.booking.confirmation", "appointment-booking-system", (input) => {
         const clauses = segmentClauses(input);
         const matches: RuleMatch[] = [];
         for (const clause of clauses) {
-          const cCtx = clauseContext(clause.text);
           const ctxLow = clause.text.toLowerCase();
           const isAuto = /\b(automatic|auto[-]?confirm|instant|self-serve|online booking)\b/.test(ctxLow);
           const isManual = /\b(manual|staff|approve|approval|by phone|by email|receptionist)\b/.test(ctxLow);
@@ -622,10 +717,10 @@ function categoryRules(category: ProjectCategory): Rule[] {
         decisionId: "dec.booking",
       }),
 
-      rule("req.booking.deposit", "appointment-booking-system", (input, ctx) => {
+      rule("req.booking.deposit", "appointment-booking-system", (input) => {
         const clauses = segmentClauses(input);
         const matches: RuleMatch[] = [];
-        const re = /\b(deposit|prepayment|advance payment)\b/gi;
+        const re = /\b(deposit|deposits|prepayment|prepayments|advance payment)\b/gi;
         for (const clause of clauses) {
           const m = findAll(clause.text, re);
           if (m.length === 0) continue;
@@ -634,8 +729,8 @@ function categoryRules(category: ProjectCategory): Rule[] {
             ruleId: "req.booking.deposit",
             decisionId: "dec.booking.deposit",
             semanticDecisionKey: "booking.deposit",
-            title: `Deposit: ${capitalizeFirst(m[0].match)}`,
-            description: `Deposit functionality mentioned: "${m[0].match}"`,
+      title: capitalizeFirst(m[0].match),
+      description: `Deposit functionality mentioned: "${m[0].match}"`,
             type: "payments",
             category: "FEATURE",
             evidence: [span(m[0].match, m[0].index)],
@@ -661,7 +756,7 @@ function categoryRules(category: ProjectCategory): Rule[] {
     ] : []),
 
     ...(isCat("e-commerce-website") ? [
-      rule("req.ecommerce.checkout", "e-commerce-website", (input, ctx) => {
+      rule("req.ecommerce.checkout", "e-commerce-website", (input) => {
         const clauses = segmentClauses(input);
         const matches: RuleMatch[] = [];
         const re = /\b(product|shop|cart|order|checkout)\b/gi;
@@ -700,7 +795,7 @@ function categoryRules(category: ProjectCategory): Rule[] {
     ] : []),
 
     ...(isCat("enquiry-contact-form") ? [
-      rule("req.contact.form", "enquiry-contact-form", (input, ctx) => {
+      rule("req.contact.form", "enquiry-contact-form", (input) => {
         const clauses = segmentClauses(input);
         return extractContactForm(input, clauses);
       }, {
@@ -715,7 +810,7 @@ function categoryRules(category: ProjectCategory): Rule[] {
     ] : []),
 
     ...(isCat("landing-page") ? [
-      rule("req.landing.pages", "landing-page", (input, ctx) => {
+      rule("req.landing.pages", "landing-page", (input) => {
         const clauses = segmentClauses(input);
         const matches: RuleMatch[] = [];
         const re = /\b(one.page|single.page|landing.page|home.page|about|contact|services|pricing)\b/gi;
@@ -753,7 +848,7 @@ function categoryRules(category: ProjectCategory): Rule[] {
       }),
     ] : []),
 
-    rule("req.conditional", "all", (input, ctx) => {
+    rule("req.conditional", "all", (input) => {
       const clauses = segmentClauses(input);
       return extractConditional(input, clauses);
     }, {

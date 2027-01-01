@@ -47,14 +47,24 @@ function cleanText(text: string): string {
 function extractCandidates(input: string, category: ProjectCategory, rules: Rule[]): RequirementCandidate[] {
   const candidates: RequirementCandidate[] = [];
   const seen = new Set<string>();
+  const seenIds = new Set<string>();
 
   for (const rule of rules) {
     try {
       const matches = rule.match(input, { category, requirements: [], decisions: new Map() });
       for (const m of matches) {
-        const key = `${m.ruleId}|${m.evidence.map((e) => e.start).join(",")}`;
+        // Evidence offsets are clause-relative in several extractors, so the dedupe
+        // key must include the title and evidence text to avoid collapsing distinct
+        // matches that happen to share an offset within different clauses.
+        const key = `${m.ruleId}|${m.title}|${m.evidence.map((e) => e.text).join("\u0001")}`;
         if (seen.has(key)) continue;
         seen.add(key);
+
+        let candidateId = `${m.ruleId}_${m.evidence.map((e) => e.start).join("_")}`;
+        if (seenIds.has(candidateId)) {
+          candidateId = `${candidateId}_${candidates.length}`;
+        }
+        seenIds.add(candidateId);
 
         let classification = m.classification;
         if (m.isNegated) classification = "MISSING";
@@ -67,7 +77,7 @@ function extractCandidates(input: string, category: ProjectCategory, rules: Rule
         else if (classification === "CONFIRMED") disposition = "INCLUDED";
 
         const candidate: RequirementCandidate = {
-          id: `${m.ruleId}_${m.evidence.map((e) => e.start).join("_")}`,
+          id: candidateId,
           type: m.type,
           category: m.category,
           title: cleanText(m.title),
