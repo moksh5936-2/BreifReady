@@ -10,6 +10,7 @@ vi.mock("@google/genai", () => ({
   GoogleGenAI: vi.fn().mockImplementation(function () {
     return { models: { generateContent: shared.generateContent } };
   }),
+  Type: { OBJECT: "OBJECT", STRING: "STRING", ARRAY: "ARRAY" },
 }));
 
 function makeInput(overrides: {
@@ -183,4 +184,30 @@ test("identical reviewed inputs produce identical deterministic assessments", ()
 test("normalised semantic labels", () => {
   expect(normalizeCategory("booking")).toBe("appointment-booking-system");
   expect(normalizeCategory("unknown category")).toBe("unknown");
+});
+
+test("PUBLIC_AI_ENABLED=false disables public AI independently", () => {
+  vi.stubEnv("PUBLIC_AI_ENABLED", "false");
+  const status = getGeminiStatus();
+  expect(status.configured).toBe(false);
+  expect(status.missing).toContain("PUBLIC_AI_ENABLED=false");
+});
+
+test("extractRequirements reports disabled when AI turned off", async () => {
+  vi.stubEnv("PUBLIC_AI_ENABLED", "false");
+  const res = await extractRequirements("Build a website.");
+  if ("error" in res) {
+    expect(res.error).toContain("disabled");
+  } else {
+    throw new Error("expected error");
+  }
+});
+
+test("guest local analysis still works when AI disabled", () => {
+  vi.stubEnv("PUBLIC_AI_ENABLED", "false");
+  const r = analyzeProject(makeInput({
+    clientRequest: "Build a simple booking page for my salon.",
+    category: "appointment-booking-system",
+  }));
+  expect(r.requirements.length).toBeGreaterThan(0);
 });

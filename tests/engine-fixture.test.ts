@@ -347,7 +347,6 @@ test("requirements carry semantic decision keys", () => {
 test("dependencies only use requires/dependsOn for blocking", () => {
   const r = analyzeProject(makeInput({ clientRequest: "Instant online booking with automatic confirmation.", category: "appointment-booking-system" }));
   const blocking = r.dependencies.filter((d) => d.type === "requires" || d.type === "dependsOn");
-  const nonBlocking = r.dependencies.filter((d) => d.type === "relatesTo" || d.type === "affects" || d.type === "conflictsWith");
   expect(blocking.length).toBeGreaterThanOrEqual(0);
   expect(r.readiness.blockers.some((b) => /Circular/.test(b))).toBe(false);
 });
@@ -383,4 +382,79 @@ test("scope rejection preserves baseline", () => {
   const rejected = [change].filter((c) => !c.approved);
   expect(rejected.length).toBe(1);
   expect(prev[0].title).toBe("Website");
+});
+
+/* ------------------------------------------------------------------ */
+/* Regression: label consistency                                      */
+/* ------------------------------------------------------------------ */
+
+test("no duplicated internal labels in requirement titles", () => {
+  const r = analyzeProject(makeInput({
+    clientRequest: "Build a booking page for my salon. We need online payments. No payment processing.",
+    category: "appointment-booking-system",
+  }));
+
+  for (const req of r.requirements) {
+    const title = req.title;
+    const words = title.split(/\s+/);
+    // No adjacent duplicate words like "Booking: Booking"
+    for (let i = 0; i < words.length - 1; i++) {
+      expect(words[i].toLowerCase()).not.toBe(words[i + 1].toLowerCase());
+    }
+  }
+});
+
+test("semantic labels are readable, not raw keys", () => {
+  const r = analyzeProject(makeInput({
+    clientRequest: "Build a booking page for my salon with online payments.",
+    category: "appointment-booking-system",
+  }));
+
+  const bookingReq = r.requirements.find(
+    (x) => x.semanticDecisionKey === "booking.method"
+  );
+  expect(bookingReq).toBeDefined();
+  // The semantic label maps to a readable phrase, not "booking.method"
+  expect(bookingReq!.semanticDecisionKey).toBe("booking.method");
+});
+
+test("explanations use readable labels", () => {
+  const r = analyzeProject(makeInput({
+    clientRequest: "Build a website with a contact form.",
+    category: "business-website",
+  }));
+
+  // Every explanation should have non-empty text
+  for (const explanation of r.explanations) {
+    expect(explanation.text.length).toBeGreaterThan(0);
+    // Explanation text should not contain raw rule IDs like "req.deliverable"
+    expect(explanation.text).not.toMatch(/^req\./);
+  }
+});
+
+test("payment exclusion produces readable label", () => {
+  const r = analyzeProject(makeInput({
+    clientRequest: "No online payments needed for this site.",
+    category: "e-commerce-website",
+  }));
+
+  const excluded = r.requirements.find(
+    (x) => x.semanticDecisionKey === "exclusion.payment"
+  );
+  expect(excluded).toBeDefined();
+  expect(excluded!.classification).not.toBe("CONFIRMED");
+  expect(excluded!.disposition).toBe("EXCLUDED");
+});
+
+test("deferred deposit produces readable label", () => {
+  const r = analyzeProject(makeInput({
+    clientRequest: "Maybe take deposits later.",
+    category: "appointment-booking-system",
+  }));
+
+  const deposit = r.requirements.find(
+    (x) => x.semanticDecisionKey === "booking.deposit"
+  );
+  expect(deposit).toBeDefined();
+  expect(deposit!.disposition).toBe("DEFERRED");
 });

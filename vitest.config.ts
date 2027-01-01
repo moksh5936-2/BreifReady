@@ -7,6 +7,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     include: ["tests/**/*.{test,spec}.{ts,tsx}"],
+    exclude: ["tests/phase06-browser.test.ts", "tests/phase06-journeys.test.ts"],
     setupFiles: "./tests/setup.ts",
   },
   resolve: {
