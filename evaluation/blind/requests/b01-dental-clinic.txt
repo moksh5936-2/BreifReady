@@ -1,0 +1,1 @@
+Hi! We run a dental clinic and need a new website. Visitors should be able to see our services and our prices, and book an appointment. We don't need online payments yet - patients pay at reception. Please include a map of our location. We would also like a short FAQ page.

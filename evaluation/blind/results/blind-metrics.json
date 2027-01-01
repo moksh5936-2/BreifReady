@@ -1,0 +1,238 @@
+{
+  "generatedAt": "2027-01-01T06:22:38.089Z",
+  "analysisMode": "deterministic-local",
+  "note": "Blind labels are provisional (AI-created, pending human review). Do not tune against this set.",
+  "fixtures": [
+    {
+      "file": "b01-dental-clinic.txt",
+      "category": "business-website",
+      "requirementCount": 7,
+      "confirmedCount": 5,
+      "matchedExpectedDeliverables": 2,
+      "expectedDeliverables": 5,
+      "conflicts": 0,
+      "readiness": "READY_FOR_REVIEW",
+      "readinessExpected": "NEEDS_CLARIFICATION"
+    },
+    {
+      "file": "b02-florist.txt",
+      "category": "business-website",
+      "requirementCount": 4,
+      "confirmedCount": 1,
+      "matchedExpectedDeliverables": 0,
+      "expectedDeliverables": 4,
+      "conflicts": 0,
+      "readiness": "READY_FOR_REVIEW",
+      "readinessExpected": "READY_FOR_REVIEW"
+    },
+    {
+      "file": "b03-law-firm.txt",
+      "category": "business-website",
+      "requirementCount": 3,
+      "confirmedCount": 1,
+      "matchedExpectedDeliverables": 0,
+      "expectedDeliverables": 3,
+      "conflicts": 0,
+      "readiness": "READY_FOR_REVIEW",
+      "readinessExpected": "READY_FOR_REVIEW"
+    },
+    {
+      "file": "b04-car-wash.txt",
+      "category": "business-website",
+      "requirementCount": 6,
+      "confirmedCount": 5,
+      "matchedExpectedDeliverables": 4,
+      "expectedDeliverables": 4,
+      "conflicts": 0,
+      "readiness": "NEEDS_CLARIFICATION",
+      "readinessExpected": "READY_FOR_REVIEW"
+    },
+    {
+      "file": "b05-pet-grooming.txt",
+      "category": "business-website",
+      "requirementCount": 6,
+      "confirmedCount": 5,
+      "matchedExpectedDeliverables": 4,
+      "expectedDeliverables": 4,
+      "conflicts": 0,
+      "readiness": "READY_FOR_REVIEW",
+      "readinessExpected": "READY_FOR_REVIEW"
+    },
+    {
+      "file": "b06-music-school.txt",
+      "category": "business-website",
+      "requirementCount": 5,
+      "confirmedCount": 3,
+      "matchedExpectedDeliverables": 2,
+      "expectedDeliverables": 2,
+      "conflicts": 0,
+      "readiness": "READY_FOR_REVIEW",
+      "readinessExpected": "READY_FOR_REVIEW"
+    },
+    {
+      "file": "b07-insurance-broker.txt",
+      "category": "business-website",
+      "requirementCount": 7,
+      "confirmedCount": 5,
+      "matchedExpectedDeliverables": 3,
+      "expectedDeliverables": 3,
+      "conflicts": 0,
+      "readiness": "READY_FOR_REVIEW",
+      "readinessExpected": "READY_FOR_REVIEW"
+    },
+    {
+      "file": "b08-coffee-shop.txt",
+      "category": "business-website",
+      "requirementCount": 5,
+      "confirmedCount": 4,
+      "matchedExpectedDeliverables": 3,
+      "expectedDeliverables": 3,
+      "conflicts": 0,
+      "readiness": "READY_FOR_REVIEW",
+      "readinessExpected": "READY_FOR_REVIEW"
+    },
+    {
+      "file": "b09-interior-designer.txt",
+      "category": "business-website",
+      "requirementCount": 9,
+      "confirmedCount": 4,
+      "matchedExpectedDeliverables": 3,
+      "expectedDeliverables": 3,
+      "conflicts": 0,
+      "readiness": "NEEDS_CLARIFICATION",
+      "readinessExpected": "READY_FOR_REVIEW"
+    },
+    {
+      "file": "b10-courier.txt",
+      "category": "business-website",
+      "requirementCount": 4,
+      "confirmedCount": 3,
+      "matchedExpectedDeliverables": 2,
+      "expectedDeliverables": 5,
+      "conflicts": 0,
+      "readiness": "NEEDS_CLARIFICATION",
+      "readinessExpected": "READY_FOR_REVIEW"
+    },
+    {
+      "file": "b11-wedding-planner.txt",
+      "category": "business-website",
+      "requirementCount": 8,
+      "confirmedCount": 5,
+      "matchedExpectedDeliverables": 3,
+      "expectedDeliverables": 3,
+      "conflicts": 0,
+      "readiness": "READY_FOR_REVIEW",
+      "readinessExpected": "READY_FOR_REVIEW"
+    },
+    {
+      "file": "b12-recruitment.txt",
+      "category": "business-website",
+      "requirementCount": 8,
+      "confirmedCount": 5,
+      "matchedExpectedDeliverables": 3,
+      "expectedDeliverables": 4,
+      "conflicts": 0,
+      "readiness": "NEEDS_CLARIFICATION",
+      "readinessExpected": "READY_FOR_REVIEW"
+    },
+    {
+      "file": "b13-charity.txt",
+      "category": "business-website",
+      "requirementCount": 4,
+      "confirmedCount": 3,
+      "matchedExpectedDeliverables": 1,
+      "expectedDeliverables": 4,
+      "conflicts": 0,
+      "readiness": "NEEDS_CLARIFICATION",
+      "readinessExpected": "READY_FOR_REVIEW"
+    },
+    {
+      "file": "b14-podcast.txt",
+      "category": "business-website",
+      "requirementCount": 4,
+      "confirmedCount": 2,
+      "matchedExpectedDeliverables": 1,
+      "expectedDeliverables": 3,
+      "conflicts": 0,
+      "readiness": "READY_FOR_REVIEW",
+      "readinessExpected": "READY_FOR_REVIEW"
+    },
+    {
+      "file": "b15-saas-dashboard.txt",
+      "category": "business-website",
+      "requirementCount": 3,
+      "confirmedCount": 3,
+      "matchedExpectedDeliverables": 3,
+      "expectedDeliverables": 5,
+      "conflicts": 0,
+      "readiness": "READY_FOR_REVIEW",
+      "readinessExpected": "READY_FOR_REVIEW"
+    },
+    {
+      "file": "b16-accounts-contradiction.txt",
+      "category": "business-website",
+      "requirementCount": 2,
+      "confirmedCount": 0,
+      "matchedExpectedDeliverables": 0,
+      "expectedDeliverables": 0,
+      "conflicts": 1,
+      "readiness": "BLOCKED",
+      "readinessExpected": "BLOCKED"
+    },
+    {
+      "file": "b17-payments-contradiction.txt",
+      "category": "business-website",
+      "requirementCount": 4,
+      "confirmedCount": 0,
+      "matchedExpectedDeliverables": 0,
+      "expectedDeliverables": 0,
+      "conflicts": 1,
+      "readiness": "BLOCKED",
+      "readinessExpected": "BLOCKED"
+    },
+    {
+      "file": "b18-vague-bakery.txt",
+      "category": "business-website",
+      "requirementCount": 2,
+      "confirmedCount": 0,
+      "matchedExpectedDeliverables": 0,
+      "expectedDeliverables": 0,
+      "conflicts": 0,
+      "readiness": "NEEDS_CLARIFICATION",
+      "readinessExpected": "NEEDS_CLARIFICATION"
+    }
+  ],
+  "metrics": {
+    "deliverableRecall": {
+      "numerator": 34,
+      "denominator": 55
+    },
+    "deliverablePrecision": {
+      "numerator": 38,
+      "denominator": 54
+    },
+    "deliverablePrecisionCorrected": {
+      "numerator": 52,
+      "denominator": 54
+    },
+    "unsupportedChecklistTasks": 0,
+    "exclusionAccuracy": {
+      "numerator": 11,
+      "denominator": 12
+    },
+    "deferredAccuracy": {
+      "numerator": 1,
+      "denominator": 3
+    },
+    "contradictions": {
+      "expected": 2,
+      "detected": 2,
+      "falsePositives": 0,
+      "missed": 0
+    },
+    "incorrectReadiness": {
+      "numerator": 6,
+      "denominator": 18
+    }
+  }
+}

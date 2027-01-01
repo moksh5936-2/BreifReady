@@ -1,0 +1,172 @@
+{
+  "generatedAt": "2027-01-01T06:18:01.160Z",
+  "analysisMode": "deterministic-local",
+  "note": "Holdout labels are provisional (AI-created, pending human review). Do not tune against this set.",
+  "fixtures": [
+    {
+      "file": "h01-yoga-studio.txt",
+      "category": "business-website",
+      "requirementCount": 7,
+      "confirmedCount": 3,
+      "matchedExpectedDeliverables": 2,
+      "expectedDeliverables": 2,
+      "conflicts": 0,
+      "readiness": "READY_FOR_REVIEW",
+      "readinessExpected": "NEEDS_CLARIFICATION"
+    },
+    {
+      "file": "h02-bakery.txt",
+      "category": "business-website",
+      "requirementCount": 7,
+      "confirmedCount": 6,
+      "matchedExpectedDeliverables": 4,
+      "expectedDeliverables": 4,
+      "conflicts": 0,
+      "readiness": "READY_FOR_REVIEW",
+      "readinessExpected": "NEEDS_CLARIFICATION"
+    },
+    {
+      "file": "h03-construction.txt",
+      "category": "business-website",
+      "requirementCount": 5,
+      "confirmedCount": 4,
+      "matchedExpectedDeliverables": 3,
+      "expectedDeliverables": 3,
+      "conflicts": 0,
+      "readiness": "BLOCKED",
+      "readinessExpected": "NEEDS_CLARIFICATION"
+    },
+    {
+      "file": "h04-tyre-fitting.txt",
+      "category": "appointment-booking-system",
+      "requirementCount": 7,
+      "confirmedCount": 4,
+      "matchedExpectedDeliverables": 2,
+      "expectedDeliverables": 4,
+      "conflicts": 0,
+      "readiness": "BLOCKED",
+      "readinessExpected": "NEEDS_CLARIFICATION"
+    },
+    {
+      "file": "h05-accounts-contradiction.txt",
+      "category": "business-website",
+      "requirementCount": 3,
+      "confirmedCount": 0,
+      "matchedExpectedDeliverables": 0,
+      "expectedDeliverables": 2,
+      "conflicts": 1,
+      "readiness": "BLOCKED",
+      "readinessExpected": "BLOCKED"
+    },
+    {
+      "file": "h06-payments-contradiction.txt",
+      "category": "business-website",
+      "requirementCount": 5,
+      "confirmedCount": 0,
+      "matchedExpectedDeliverables": 0,
+      "expectedDeliverables": 2,
+      "conflicts": 1,
+      "readiness": "BLOCKED",
+      "readinessExpected": "BLOCKED"
+    },
+    {
+      "file": "h07-school-portal.txt",
+      "category": "business-website",
+      "requirementCount": 9,
+      "confirmedCount": 5,
+      "matchedExpectedDeliverables": 3,
+      "expectedDeliverables": 3,
+      "conflicts": 0,
+      "readiness": "READY_FOR_REVIEW",
+      "readinessExpected": "NEEDS_CLARIFICATION"
+    },
+    {
+      "file": "h08-vague-timeline.txt",
+      "category": "business-website",
+      "requirementCount": 6,
+      "confirmedCount": 2,
+      "matchedExpectedDeliverables": 1,
+      "expectedDeliverables": 1,
+      "conflicts": 0,
+      "readiness": "BLOCKED",
+      "readinessExpected": "NEEDS_CLARIFICATION"
+    },
+    {
+      "file": "h09-property-listing.txt",
+      "category": "business-website",
+      "requirementCount": 7,
+      "confirmedCount": 6,
+      "matchedExpectedDeliverables": 3,
+      "expectedDeliverables": 3,
+      "conflicts": 0,
+      "readiness": "READY_FOR_REVIEW",
+      "readinessExpected": "NEEDS_CLARIFICATION"
+    },
+    {
+      "file": "h10-deposit-scope.txt",
+      "category": "business-website",
+      "requirementCount": 4,
+      "confirmedCount": 0,
+      "matchedExpectedDeliverables": 0,
+      "expectedDeliverables": 1,
+      "conflicts": 0,
+      "readiness": "NEEDS_CLARIFICATION",
+      "readinessExpected": "NEEDS_CLARIFICATION"
+    },
+    {
+      "file": "h11-restaurant.txt",
+      "category": "business-website",
+      "requirementCount": 5,
+      "confirmedCount": 3,
+      "matchedExpectedDeliverables": 2,
+      "expectedDeliverables": 2,
+      "conflicts": 0,
+      "readiness": "READY_FOR_REVIEW",
+      "readinessExpected": "NEEDS_CLARIFICATION"
+    },
+    {
+      "file": "h12-portfolio.txt",
+      "category": "portfolio-website",
+      "requirementCount": 9,
+      "confirmedCount": 3,
+      "matchedExpectedDeliverables": 2,
+      "expectedDeliverables": 2,
+      "conflicts": 0,
+      "readiness": "NEEDS_CLARIFICATION",
+      "readinessExpected": "NEEDS_CLARIFICATION"
+    }
+  ],
+  "metrics": {
+    "deliverableRecall": {
+      "numerator": 22,
+      "denominator": 29
+    },
+    "deliverablePrecision": {
+      "numerator": 23,
+      "denominator": 36
+    },
+    "deliverablePrecisionCorrected": {
+      "numerator": 32,
+      "denominator": 36
+    },
+    "unsupportedChecklistTasks": 0,
+    "exclusionAccuracy": {
+      "numerator": 8,
+      "denominator": 8
+    },
+    "deferredAccuracy": {
+      "numerator": 4,
+      "denominator": 4
+    },
+    "contradictions": {
+      "expected": 2,
+      "detected": 2,
+      "falsePositives": 0,
+      "missed": 0
+    },
+    "incorrectReadiness": {
+      "numerator": 5,
+      "denominator": 12
+    }
+  }
+}

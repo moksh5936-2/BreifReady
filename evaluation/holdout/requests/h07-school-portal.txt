@@ -1,0 +1,1 @@
+School parent portal. Parents log in to see attendance and reports. Teachers upload marks. No payments. Should be easy to use, maybe add a calendar if easy.

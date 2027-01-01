@@ -1,0 +1,1 @@
+We don't want customers to have to register, but they must create an account before they can see their order history.

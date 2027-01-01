@@ -1,0 +1,145 @@
+{
+  "note": "Provisional expected labels - AI-created from independently specified expectations in expected-results.md. Pending human review by both team members. Do not edit labels to reach target thresholds.",
+  "labels": {
+    "01-salon-booking.txt": {
+      "deliverables": ["booking page", "services", "prices"],
+      "exclusions": [],
+      "deferred": ["deposit"],
+      "contradictions": 0,
+      "readiness": "BLOCKED"
+    },
+    "02-restaurant-website.txt": {
+      "deliverables": ["restaurant website", "menu", "location", "hours"],
+      "exclusions": ["delivery"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "03-ecommerce-store.txt": {
+      "deliverables": ["e-commerce website", "product catalog", "shopping cart", "checkout"],
+      "exclusions": [],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "04-personal-portfolio.txt": {
+      "deliverables": ["portfolio website", "photo gallery"],
+      "exclusions": ["e-commerce"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "05-coaching-institute.txt": {
+      "deliverables": ["coaching institute website", "course catalog"],
+      "exclusions": [],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "06-inventory-management.txt": {
+      "deliverables": ["inventory management"],
+      "exclusions": [],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "07-event-registration.txt": {
+      "deliverables": ["event registration"],
+      "exclusions": [],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "08-service-marketplace.txt": {
+      "deliverables": ["service marketplace"],
+      "exclusions": [],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "09-digital-agency.txt": {
+      "deliverables": ["digital agency website"],
+      "exclusions": ["e-commerce"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "10-appointment-management.txt": {
+      "deliverables": ["appointment management"],
+      "exclusions": ["payment"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "11-photography-website.txt": {
+      "deliverables": ["photography website", "wedding photo gallery"],
+      "exclusions": ["booking"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "12-gym-membership.txt": {
+      "deliverables": ["gym membership"],
+      "exclusions": ["payment"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "13-property-listing.txt": {
+      "deliverables": ["property listing"],
+      "exclusions": ["booking"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "14-online-learning.txt": {
+      "deliverables": ["online learning"],
+      "exclusions": ["certificate"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "15-food-ordering.txt": {
+      "deliverables": ["food ordering"],
+      "exclusions": ["driver"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "16-local-business.txt": {
+      "deliverables": ["local business website"],
+      "exclusions": ["e-commerce"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "17-student-management.txt": {
+      "deliverables": ["student management"],
+      "exclusions": ["payment"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "18-freelance-order.txt": {
+      "deliverables": ["freelance order"],
+      "exclusions": ["payment"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "19-travel-booking.txt": {
+      "deliverables": ["travel booking"],
+      "exclusions": ["car rental"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "20-community-event.txt": {
+      "deliverables": ["community event"],
+      "exclusions": ["ticket"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    }
+  }
+}

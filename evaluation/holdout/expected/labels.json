@@ -1,0 +1,89 @@
+{
+  "note": "PROVISIONAL holdout labels — written independently from the engine, pending human review. Do not re-tune to optimise this set.",
+  "labels": {
+    "h01-yoga-studio.txt": {
+      "deliverables": ["timetable", "sign up"],
+      "exclusions": ["payment"],
+      "deferred": ["blog"],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "h02-bakery.txt": {
+      "deliverables": ["cakes", "prices", "opening hours", "directions"],
+      "exclusions": ["online ordering"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "h03-construction.txt": {
+      "deliverables": ["home page", "services page", "quote"],
+      "exclusions": [],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "h04-tyre-fitting.txt": {
+      "deliverables": ["postcode", "tyre", "fitting time", "map"],
+      "exclusions": ["card payments"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "h05-accounts-contradiction.txt": {
+      "deliverables": ["account", "order history"],
+      "exclusions": [],
+      "deferred": [],
+      "contradictions": 1,
+      "readiness": "BLOCKED"
+    },
+    "h06-payments-contradiction.txt": {
+      "deliverables": ["deposit", "booking"],
+      "exclusions": [],
+      "deferred": [],
+      "contradictions": 1,
+      "readiness": "BLOCKED"
+    },
+    "h07-school-portal.txt": {
+      "deliverables": ["attendance", "reports", "marks"],
+      "exclusions": ["payments"],
+      "deferred": ["calendar"],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "h08-vague-timeline.txt": {
+      "deliverables": ["landing page"],
+      "exclusions": [],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "h09-property-listing.txt": {
+      "deliverables": ["property search", "agent profiles", "enquiry form"],
+      "exclusions": ["online booking"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "h10-deposit-scope.txt": {
+      "deliverables": ["deposit"],
+      "exclusions": [],
+      "deferred": ["deposit"],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "h11-restaurant.txt": {
+      "deliverables": ["menu", "opening hours"],
+      "exclusions": ["reservation"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "h12-portfolio.txt": {
+      "deliverables": ["gallery", "contact form"],
+      "exclusions": ["payment", "blog"],
+      "deferred": ["testimonials"],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    }
+  }
+}

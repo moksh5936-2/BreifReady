@@ -1,0 +1,1 @@
+Inventory management system for my warehouse. Track stock levels. Barcode scanning. Supplier management. Low stock alerts. Reports on inventory value.

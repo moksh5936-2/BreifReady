@@ -1,0 +1,1 @@
+Charity website. Tell our story, show upcoming events and let people donate. Donations should be possible online with card payments. Also an email newsletter sign up.

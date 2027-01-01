@@ -1,0 +1,1 @@
+Restaurant website with menu and opening hours. Table bookings should be done over the phone. No reservations system.

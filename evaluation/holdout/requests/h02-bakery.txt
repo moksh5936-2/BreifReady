@@ -1,0 +1,1 @@
+We'd like a bakery website. Show our cakes and prices, and a page with opening hours and directions. Customers should be able to order birthday cakes by phone, so list our phone number. No online ordering for now.

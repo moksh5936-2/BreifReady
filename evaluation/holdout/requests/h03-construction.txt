@@ -1,0 +1,1 @@
+Build a website for our construction company. We need a home page, a services page, and a way for people to request a quote. We already have photos. Launch in two months.

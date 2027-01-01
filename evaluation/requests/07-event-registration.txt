@@ -1,0 +1,1 @@
+Event registration website. Event listings. Ticket purchase. Attendee management. Email confirmations. Calendar view of upcoming events.

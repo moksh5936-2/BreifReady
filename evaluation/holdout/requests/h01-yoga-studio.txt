@@ -1,0 +1,1 @@
+Hi, we run a small yoga studio. We need a website where people can see our class timetable and sign up for classes online. We don't want to take payments on the site - they pay at the studio. Maybe add a blog later.

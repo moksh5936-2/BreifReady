@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2027-01-01T06:18:22.705Z",
+  "analysisMode": "deterministic-local",
+  "note": "Expected labels are provisional (AI-created, pending human review).",
+  "metrics": {
+    "deliverableRecall": {
+      "numerator": 28,
+      "denominator": 31
+    },
+    "unsupportedChecklistTasks": 0,
+    "contradictions": {
+      "expected": 0,
+      "detected": 0,
+      "falsePositives": 0,
+      "missed": 0
+    },
+    "exclusionAccuracy": {
+      "numerator": 10,
+      "denominator": 14
+    },
+    "deferredAccuracy": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "scopeChangeAccuracy": "N/A - static fixtures only",
+    "incorrectReadiness": {
+      "numerator": 13,
+      "denominator": 20
+    }
+  },
+  "targets": {
+    "deliverableRecallAtLeast90Pct": true,
+    "zeroUnsupportedChecklistTasks": true
+  }
+}

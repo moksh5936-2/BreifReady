@@ -1,0 +1,386 @@
+[
+  {
+    "filename": "01-salon-booking.txt",
+    "category": "appointment-booking-system",
+    "clientRequest": "Build a simple booking page for my salon. Show our services and prices. I'll send the photos. We need it live ASAP. Maybe take deposits later.",
+    "requirementCount": 9,
+    "confirmedDeliverables": 3,
+    "exclusions": 0,
+    "deferred": 2,
+    "conflicts": 0,
+    "readiness": {
+      "state": "BLOCKED",
+      "score": 60,
+      "blockers": [
+        "Unresolved essential decision(s): Launch deadline, Booking."
+      ],
+      "factors": [
+        "2 high-priority question(s) open.",
+        "1 lower-priority question(s) open.",
+        "Development is blocked because Launch deadline and Booking remain unresolved."
+      ]
+    }
+  },
+  {
+    "filename": "02-restaurant-website.txt",
+    "category": "business-website",
+    "clientRequest": "I need a restaurant website. Show our menu, location, and hours. We do online reservations. Customers should be able to order takeout online. No delivery though - pickup only.",
+    "requirementCount": 8,
+    "confirmedDeliverables": 1,
+    "exclusions": 1,
+    "deferred": 0,
+    "conflicts": 0,
+    "readiness": {
+      "state": "READY_FOR_REVIEW",
+      "score": 100,
+      "blockers": [],
+      "factors": [
+        "1 explicitly excluded item(s) not treated as commitments.",
+        "All applicable decisions resolved; no critical blockers."
+      ]
+    }
+  },
+  {
+    "filename": "03-ecommerce-store.txt",
+    "category": "e-commerce-website",
+    "clientRequest": "Create an online store for my clothing brand. Product catalog with images and sizes. Shopping cart and checkout. Guest checkout and registered accounts. Order tracking for customers.",
+    "requirementCount": 11,
+    "confirmedDeliverables": 1,
+    "exclusions": 0,
+    "deferred": 0,
+    "conflicts": 0,
+    "readiness": {
+      "state": "NEEDS_CLARIFICATION",
+      "score": 100,
+      "blockers": [],
+      "factors": [
+        "2 lower-priority question(s) open.",
+        "Awaiting clarification on open decision(s)."
+      ]
+    }
+  },
+  {
+    "filename": "04-personal-portfolio.txt",
+    "category": "portfolio-website",
+    "clientRequest": "Build a portfolio website for my photography work. Gallery of photos. About me page. Contact form. No e-commerce - I don't sell prints online.",
+    "requirementCount": 4,
+    "confirmedDeliverables": 3,
+    "exclusions": 0,
+    "deferred": 0,
+    "conflicts": 0,
+    "readiness": {
+      "state": "READY_FOR_REVIEW",
+      "score": 100,
+      "blockers": [],
+      "factors": [
+        "All applicable decisions resolved; no critical blockers."
+      ]
+    }
+  },
+  {
+    "filename": "05-coaching-institute.txt",
+    "category": "business-website",
+    "clientRequest": "I need a coaching institute website. Course catalog. Student registration. Payment for courses. Instructor profiles. Blog for educational content.",
+    "requirementCount": 7,
+    "confirmedDeliverables": 1,
+    "exclusions": 0,
+    "deferred": 0,
+    "conflicts": 0,
+    "readiness": {
+      "state": "NEEDS_CLARIFICATION",
+      "score": 100,
+      "blockers": [],
+      "factors": [
+        "1 lower-priority question(s) open.",
+        "Awaiting clarification on open decision(s)."
+      ]
+    }
+  },
+  {
+    "filename": "06-inventory-management.txt",
+    "category": "business-website",
+    "clientRequest": "Inventory management system for my warehouse. Track stock levels. Barcode scanning. Supplier management. Low stock alerts. Reports on inventory value.",
+    "requirementCount": 6,
+    "confirmedDeliverables": 2,
+    "exclusions": 0,
+    "deferred": 0,
+    "conflicts": 0,
+    "readiness": {
+      "state": "READY_FOR_REVIEW",
+      "score": 100,
+      "blockers": [],
+      "factors": [
+        "All applicable decisions resolved; no critical blockers."
+      ]
+    }
+  },
+  {
+    "filename": "07-event-registration.txt",
+    "category": "business-website",
+    "clientRequest": "Event registration website. Event listings. Ticket purchase. Attendee management. Email confirmations. Calendar view of upcoming events.",
+    "requirementCount": 8,
+    "confirmedDeliverables": 2,
+    "exclusions": 0,
+    "deferred": 0,
+    "conflicts": 0,
+    "readiness": {
+      "state": "READY_FOR_REVIEW",
+      "score": 100,
+      "blockers": [],
+      "factors": [
+        "All applicable decisions resolved; no critical blockers."
+      ]
+    }
+  },
+  {
+    "filename": "08-service-marketplace.txt",
+    "category": "business-website",
+    "clientRequest": "Service marketplace platform. Service provider listings. Customer booking. Reviews and ratings. Payment processing. Provider dashboard.",
+    "requirementCount": 7,
+    "confirmedDeliverables": 2,
+    "exclusions": 0,
+    "deferred": 0,
+    "conflicts": 0,
+    "readiness": {
+      "state": "NEEDS_CLARIFICATION",
+      "score": 100,
+      "blockers": [],
+      "factors": [
+        "1 lower-priority question(s) open.",
+        "Awaiting clarification on open decision(s)."
+      ]
+    }
+  },
+  {
+    "filename": "09-digital-agency.txt",
+    "category": "business-website",
+    "clientRequest": "Digital agency website. Services offered. Case studies. Team members. Contact form. Blog. No e-commerce - we don't sell products online.",
+    "requirementCount": 5,
+    "confirmedDeliverables": 2,
+    "exclusions": 1,
+    "deferred": 0,
+    "conflicts": 0,
+    "readiness": {
+      "state": "READY_FOR_REVIEW",
+      "score": 100,
+      "blockers": [],
+      "factors": [
+        "1 explicitly excluded item(s) not treated as commitments.",
+        "All applicable decisions resolved; no critical blockers."
+      ]
+    }
+  },
+  {
+    "filename": "10-appointment-management.txt",
+    "category": "appointment-booking-system",
+    "clientRequest": "Appointment management system for my clinic. Patient scheduling. Doctor availability. Reminders via email. Patient records. No online payments - patients pay at the office.",
+    "requirementCount": 5,
+    "confirmedDeliverables": 1,
+    "exclusions": 2,
+    "deferred": 0,
+    "conflicts": 0,
+    "readiness": {
+      "state": "BLOCKED",
+      "score": 50,
+      "blockers": [
+        "Unresolved essential decision(s): Appointment."
+      ],
+      "factors": [
+        "1 high-priority question(s) open.",
+        "2 explicitly excluded item(s) not treated as commitments.",
+        "Development is blocked because Appointment remain unresolved."
+      ]
+    }
+  },
+  {
+    "filename": "11-photography-website.txt",
+    "category": "portfolio-website",
+    "clientRequest": "Photography website for my wedding photography business. Gallery of wedding photos. Packages and pricing. Contact form. No online booking - clients email me.",
+    "requirementCount": 5,
+    "confirmedDeliverables": 2,
+    "exclusions": 1,
+    "deferred": 0,
+    "conflicts": 0,
+    "readiness": {
+      "state": "READY_FOR_REVIEW",
+      "score": 100,
+      "blockers": [],
+      "factors": [
+        "1 explicitly excluded item(s) not treated as commitments.",
+        "All applicable decisions resolved; no critical blockers."
+      ]
+    }
+  },
+  {
+    "filename": "12-gym-membership.txt",
+    "category": "business-website",
+    "clientRequest": "Gym membership application. Membership plans. Class schedule. Member sign-in. No online payments - members pay at the front desk.",
+    "requirementCount": 7,
+    "confirmedDeliverables": 1,
+    "exclusions": 2,
+    "deferred": 0,
+    "conflicts": 0,
+    "readiness": {
+      "state": "NEEDS_CLARIFICATION",
+      "score": 100,
+      "blockers": [],
+      "factors": [
+        "1 lower-priority question(s) open.",
+        "2 explicitly excluded item(s) not treated as commitments.",
+        "Awaiting clarification on open decision(s)."
+      ]
+    }
+  },
+  {
+    "filename": "13-property-listing.txt",
+    "category": "business-website",
+    "clientRequest": "Property listing website. Property search. Agent profiles. Contact agent form. No online booking - buyers contact agents directly.",
+    "requirementCount": 6,
+    "confirmedDeliverables": 2,
+    "exclusions": 1,
+    "deferred": 0,
+    "conflicts": 0,
+    "readiness": {
+      "state": "READY_FOR_REVIEW",
+      "score": 100,
+      "blockers": [],
+      "factors": [
+        "1 explicitly excluded item(s) not treated as commitments.",
+        "All applicable decisions resolved; no critical blockers."
+      ]
+    }
+  },
+  {
+    "filename": "14-online-learning.txt",
+    "category": "business-website",
+    "clientRequest": "Online learning platform. Course catalog. Student enrollment. Progress tracking. Instructor dashboard. No certificates - just course content.",
+    "requirementCount": 7,
+    "confirmedDeliverables": 2,
+    "exclusions": 1,
+    "deferred": 0,
+    "conflicts": 0,
+    "readiness": {
+      "state": "READY_FOR_REVIEW",
+      "score": 100,
+      "blockers": [],
+      "factors": [
+        "1 explicitly excluded item(s) not treated as commitments.",
+        "All applicable decisions resolved; no critical blockers."
+      ]
+    }
+  },
+  {
+    "filename": "15-food-ordering.txt",
+    "category": "business-website",
+    "clientRequest": "Food ordering application. Menu browsing. Cart and checkout. Restaurant selection. Delivery address. No driver assignment - just order placement.",
+    "requirementCount": 7,
+    "confirmedDeliverables": 1,
+    "exclusions": 2,
+    "deferred": 0,
+    "conflicts": 0,
+    "readiness": {
+      "state": "READY_FOR_REVIEW",
+      "score": 100,
+      "blockers": [],
+      "factors": [
+        "2 explicitly excluded item(s) not treated as commitments.",
+        "All applicable decisions resolved; no critical blockers."
+      ]
+    }
+  },
+  {
+    "filename": "16-local-business.txt",
+    "category": "business-website",
+    "clientRequest": "Local business website. About us. Services offered. Contact form. Business hours. Location map. No e-commerce - we're a service business.",
+    "requirementCount": 6,
+    "confirmedDeliverables": 2,
+    "exclusions": 0,
+    "deferred": 0,
+    "conflicts": 0,
+    "readiness": {
+      "state": "READY_FOR_REVIEW",
+      "score": 100,
+      "blockers": [],
+      "factors": [
+        "All applicable decisions resolved; no critical blockers."
+      ]
+    }
+  },
+  {
+    "filename": "17-student-management.txt",
+    "category": "business-website",
+    "clientRequest": "Student management application. Student records. Grade tracking. Attendance. Teacher dashboard. Parent portal. No online payments - tuition paid at office.",
+    "requirementCount": 9,
+    "confirmedDeliverables": 4,
+    "exclusions": 2,
+    "deferred": 0,
+    "conflicts": 0,
+    "readiness": {
+      "state": "READY_FOR_REVIEW",
+      "score": 100,
+      "blockers": [],
+      "factors": [
+        "2 explicitly excluded item(s) not treated as commitments.",
+        "All applicable decisions resolved; no critical blockers."
+      ]
+    }
+  },
+  {
+    "filename": "18-freelance-order.txt",
+    "category": "business-website",
+    "clientRequest": "Freelance order management. Client orders. Project tracking. Deliverable uploads. Payment tracking. No online payments - clients pay via bank transfer.",
+    "requirementCount": 7,
+    "confirmedDeliverables": 1,
+    "exclusions": 3,
+    "deferred": 0,
+    "conflicts": 0,
+    "readiness": {
+      "state": "READY_FOR_REVIEW",
+      "score": 100,
+      "blockers": [],
+      "factors": [
+        "3 explicitly excluded item(s) not treated as commitments.",
+        "All applicable decisions resolved; no critical blockers."
+      ]
+    }
+  },
+  {
+    "filename": "19-travel-booking.txt",
+    "category": "appointment-booking-system",
+    "clientRequest": "Travel booking website. Destination listings. Hotel booking. Flight search. No car rental - just hotels and flights.",
+    "requirementCount": 5,
+    "confirmedDeliverables": 1,
+    "exclusions": 0,
+    "deferred": 0,
+    "conflicts": 0,
+    "readiness": {
+      "state": "BLOCKED",
+      "score": 50,
+      "blockers": [
+        "Unresolved essential decision(s): Booking."
+      ],
+      "factors": [
+        "1 high-priority question(s) open.",
+        "Development is blocked because Booking remain unresolved."
+      ]
+    }
+  },
+  {
+    "filename": "20-community-event.txt",
+    "category": "business-website",
+    "clientRequest": "Community event platform. Event creation. RSVP management. Volunteer sign-up. Event calendar. No ticket sales - free community events only.",
+    "requirementCount": 6,
+    "confirmedDeliverables": 2,
+    "exclusions": 0,
+    "deferred": 0,
+    "conflicts": 0,
+    "readiness": {
+      "state": "READY_FOR_REVIEW",
+      "score": 100,
+      "blockers": [],
+      "factors": [
+        "All applicable decisions resolved; no critical blockers."
+      ]
+    }
+  }
+]

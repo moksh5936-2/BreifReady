@@ -1,0 +1,1 @@
+Create an online store for my clothing brand. Product catalog with images and sizes. Shopping cart and checkout. Guest checkout and registered accounts. Order tracking for customers.

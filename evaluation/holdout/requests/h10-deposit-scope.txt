@@ -1,0 +1,1 @@
+Customers must pay a deposit when booking. Online payments are required. Later we might drop the deposit.

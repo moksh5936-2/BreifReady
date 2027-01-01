@@ -1,0 +1,1 @@
+We sell flowers online. Need a shop where customers can pick a bouquet, add a card message and pay by card. We also want a page showing our delivery areas. No same-day delivery - order at least one day ahead.

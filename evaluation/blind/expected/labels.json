@@ -1,0 +1,131 @@
+{
+  "note": "PROVISIONAL blind labels — written independently from the engine before running predictions, pending human review. Do not tune the engine against this set.",
+  "labels": {
+    "b01-dental-clinic.txt": {
+      "deliverables": ["services", "prices", "appointment", "map", "FAQ"],
+      "exclusions": ["payment"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    },
+    "b02-florist.txt": {
+      "deliverables": ["shop", "bouquet", "card message", "delivery areas"],
+      "exclusions": ["same-day delivery"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "READY_FOR_REVIEW"
+    },
+    "b03-law-firm.txt": {
+      "deliverables": ["practice areas", "team members", "contact details"],
+      "exclusions": ["online payments"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "READY_FOR_REVIEW"
+    },
+    "b04-car-wash.txt": {
+      "deliverables": ["packages", "prices", "opening hours", "contact page"],
+      "exclusions": ["book online"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "READY_FOR_REVIEW"
+    },
+    "b05-pet-grooming.txt": {
+      "deliverables": ["services", "gallery", "enquiry form", "reviews"],
+      "exclusions": ["online booking"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "READY_FOR_REVIEW"
+    },
+    "b06-music-school.txt": {
+      "deliverables": ["instruments", "timetable"],
+      "exclusions": ["payments"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "READY_FOR_REVIEW"
+    },
+    "b07-insurance-broker.txt": {
+      "deliverables": ["products", "quote form", "contact page"],
+      "exclusions": ["online payments"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "READY_FOR_REVIEW"
+    },
+    "b08-coffee-shop.txt": {
+      "deliverables": ["menu", "opening hours", "location"],
+      "exclusions": ["deliveries"],
+      "deferred": ["shop"],
+      "contradictions": 0,
+      "readiness": "READY_FOR_REVIEW"
+    },
+    "b09-interior-designer.txt": {
+      "deliverables": ["gallery", "about page", "contact form"],
+      "exclusions": ["online payments"],
+      "deferred": ["testimonials"],
+      "contradictions": 0,
+      "readiness": "READY_FOR_REVIEW"
+    },
+    "b10-courier.txt": {
+      "deliverables": ["pickup", "drop-off", "price estimate", "pay by card", "track deliveries"],
+      "exclusions": [],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "READY_FOR_REVIEW"
+    },
+    "b11-wedding-planner.txt": {
+      "deliverables": ["gallery", "packages", "enquiry form"],
+      "exclusions": ["payments"],
+      "deferred": ["blog"],
+      "contradictions": 0,
+      "readiness": "READY_FOR_REVIEW"
+    },
+    "b12-recruitment.txt": {
+      "deliverables": ["job listings", "search", "apply", "login"],
+      "exclusions": ["online payments"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "READY_FOR_REVIEW"
+    },
+    "b13-charity.txt": {
+      "deliverables": ["events", "donate", "card payments", "newsletter"],
+      "exclusions": [],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "READY_FOR_REVIEW"
+    },
+    "b14-podcast.txt": {
+      "deliverables": ["episode listings", "audio player", "subscribe"],
+      "exclusions": ["payments"],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "READY_FOR_REVIEW"
+    },
+    "b15-saas-dashboard.txt": {
+      "deliverables": ["dashboard", "login", "reports", "billing", "exports"],
+      "exclusions": [],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "READY_FOR_REVIEW"
+    },
+    "b16-accounts-contradiction.txt": {
+      "deliverables": [],
+      "exclusions": [],
+      "deferred": [],
+      "contradictions": 1,
+      "readiness": "BLOCKED"
+    },
+    "b17-payments-contradiction.txt": {
+      "deliverables": [],
+      "exclusions": [],
+      "deferred": [],
+      "contradictions": 1,
+      "readiness": "BLOCKED"
+    },
+    "b18-vague-bakery.txt": {
+      "deliverables": [],
+      "exclusions": [],
+      "deferred": [],
+      "contradictions": 0,
+      "readiness": "NEEDS_CLARIFICATION"
+    }
+  }
+}

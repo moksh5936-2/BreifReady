@@ -1,0 +1,1 @@
+Coffee shop website with menu, opening hours and location. We might add an online shop later. No deliveries.

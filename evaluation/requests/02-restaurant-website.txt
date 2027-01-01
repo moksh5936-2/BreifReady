@@ -1,0 +1,1 @@
+I need a restaurant website. Show our menu, location, and hours. We do online reservations. Customers should be able to order takeout online. No delivery though - pickup only.

@@ -1,0 +1,1 @@
+Student management application. Student records. Grade tracking. Attendance. Teacher dashboard. Parent portal. No online payments - tuition paid at office.

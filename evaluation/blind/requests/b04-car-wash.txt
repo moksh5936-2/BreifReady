@@ -1,0 +1,1 @@
+We need a simple site for our car wash. Show the packages and prices, opening hours and a contact page. Customers can't book online - just walk in.

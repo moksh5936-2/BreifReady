@@ -1,0 +1,1 @@
+Wedding planner website with a gallery, packages and an enquiry form. We don't want online payments. Maybe a blog later.

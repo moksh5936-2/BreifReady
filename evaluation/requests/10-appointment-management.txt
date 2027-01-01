@@ -1,0 +1,1 @@
+Appointment management system for my clinic. Patient scheduling. Doctor availability. Reminders via email. Patient records. No online payments - patients pay at the office.
